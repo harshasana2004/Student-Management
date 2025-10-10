@@ -1,6 +1,8 @@
 package com.project.student_management;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
 
 import java.util.Objects;
 
@@ -12,12 +14,16 @@ public class Student {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotBlank(message = "First Name cannot be blank")
     @Column(name = "first_name",nullable = false)
     private String FirstName;
 
+    @NotBlank(message = "Last Name cannot be blank")
     @Column(name = "last_name")
     private String LastName;
 
+    @NotBlank(message = "Email cannot be blank")
+    @Email(message = "Please provide valid Email address")
     @Column(name = "email", nullable = false,unique = true)
     private String Email;
 

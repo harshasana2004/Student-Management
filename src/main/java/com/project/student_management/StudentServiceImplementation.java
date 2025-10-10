@@ -1,5 +1,6 @@
 package com.project.student_management;
 
+import com.project.student_management.exception.ResourceNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -19,7 +20,8 @@ public class StudentServiceImplementation implements StudentService {
 
     @Override
     public Optional<Student> getStudentById(Long id) {
-        return studentRepository.findById(id);
+        return Optional.ofNullable(studentRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Student not found with id: "+id)));
     }
 
     @Override
@@ -30,7 +32,7 @@ public class StudentServiceImplementation implements StudentService {
     @Override
     public Student updateStudent(Long id,Student studentdetails) {
         Student student = studentRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Student not found with id: "+id));
+                .orElseThrow(() -> new ResourceNotFoundException("Student not found with id: "+id));
 
         student.setFirstName(studentdetails.getFirstName());
         student.setLastName(studentdetails.getLastName());
